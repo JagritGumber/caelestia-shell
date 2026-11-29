@@ -138,7 +138,7 @@ ColumnLayout {
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    width: (parent.width - NotifDockState.px(4)) * root.added / Math.max(1, root.added + root.removed)
+                    width: Math.max(0, (parent.width - NotifDockState.px(4)) * root.added / Math.max(1, root.added + root.removed))
                     radius: NotifDockState.px(5)
                     color: Colours.palette.m3success
                 }

@@ -87,8 +87,11 @@ ColumnLayout {
         }
     }
 
-    // Every job as a segment, named under it.
-    Row {
+    // Every job as a segment, named under it, in equal shares the layout
+    // hands out. (Each one used to take the row's width divided by the jobs:
+    // laid out before it had a size, at a negative width, that never settled
+    // and the shell hung on start, 2026-11-26.)
+    RowLayout {
         id: segments
 
         Layout.fillWidth: true
@@ -104,7 +107,10 @@ ColumnLayout {
 
                 readonly property bool bad: modelData.state === "failed"
 
-                width: (segments.width - segments.spacing * (root.jobs.length - 1)) / Math.max(1, root.jobs.length)
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.minimumWidth: 0
+                Layout.alignment: Qt.AlignTop
                 spacing: NotifDockState.px(6)
 
                 StyledRect {

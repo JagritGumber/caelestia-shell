@@ -98,7 +98,7 @@ Item {
             StyledRect {
                 required property real modelData
 
-                width: parent.width * modelData
+                width: Math.max(0, parent.width * modelData)
                 height: NotifDockState.pxi(8)
                 radius: NotifDockState.pxi(4)
                 color: parent.colour
